@@ -149,3 +149,13 @@ const index = () => {
 };
 
 export default index;
+
+
+
+rm -rf .git
+git init
+git add .
+git commit -m "full project"
+git branch -M main
+git remote add origin https://github.com/Akshin013/Test-Task.git
+git push -u origin main --force
