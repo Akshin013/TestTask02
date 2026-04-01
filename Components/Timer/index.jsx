@@ -1,0 +1,37 @@
+"use client";
+import React, { useEffect, useState } from "react";
+
+const Timer = ({ onExpire }) => {
+  const [time, setTime] = useState(120);
+
+  useEffect(() => {
+    if (time <= 0) {
+      onExpire?.(); 
+      return;
+    }
+    const timer = setInterval(() => setTime((prev) => prev - 1), 1000);
+    return () => clearInterval(timer);
+  }, [time]);
+
+  const minutes = Math.floor(time / 60);
+  const seconds = time % 60;
+  const isRed = time <= 30;
+
+  return (
+    <div className="bg-[#1D5B43] w-full py-1 sticky top-0 z-50">
+      <p className="text-[#FFFFFF] text-center font-semibold text-xl sm:text-2xl">
+        Успейте открыть пробную неделю
+      </p>
+      <p
+        className={`text-3xl text-center font-bold ${isRed ? "animate-pulse" : ""}`}
+        style={{ color: isRed ? "#FD5656" : "#FFBB00" }}
+      >
+        <span className="text-sm">✦</span>
+        {minutes}:{seconds.toString().padStart(2, "0")}
+        <span className="text-sm">✦</span>
+      </p>
+    </div>
+  );
+};
+
+export default Timer;
